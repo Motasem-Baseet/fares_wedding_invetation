@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>دعوة زفاف</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ================= ENVELOPE SCREEN ================= -->
+  <section id="envelope-screen" aria-label="دعوة الزفاف المغلقة">
+    <div class="corner-flower corner-flower--tl" aria-hidden="true"></div>
+    <div class="corner-flower corner-flower--tr" aria-hidden="true"></div>
+    <div class="corner-flower corner-flower--bl" aria-hidden="true"></div>
+    <div class="corner-flower corner-flower--br" aria-hidden="true"></div>
+
+    <div class="envelope-stage">
+      <p class="envelope-invite-text">
+        You are specially invited<br>to our wedding
+      </p>
+
+      <button type="button" id="envelope" class="envelope" aria-label="اضغط لفتح الدعوة">
+        <span class="envelope-back"></span>
+        <span class="envelope-body">
+          <span class="envelope-flap"></span>
+          <span class="envelope-pocket"></span>
+          <span class="wax-seal">
+            <svg viewBox="0 0 60 60" class="wax-seal-icon" aria-hidden="true">
+              <path d="M30 10 C 33 18, 27 22, 30 30 C 33 38, 24 42, 27 50" stroke="#f3d9c9" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <circle cx="30" cy="10" r="2.4" fill="#f3d9c9"/>
+              <circle cx="27" cy="50" r="2.4" fill="#f3d9c9"/>
+            </svg>
+          </span>
+        </span>
+      </button>
+
+      <p class="envelope-click-text">
+        <span class="chevron">⌄</span>
+        Click to open
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= MAIN INVITATION ================= -->
+  <main id="invitation" class="invitation" hidden>
+    <div class="side-flower side-flower--left" aria-hidden="true"></div>
+    <div class="side-flower side-flower--right" aria-hidden="true"></div>
+
+    <div class="invitation-card">
+
+      <!-- HERO -->
+      <section class="section hero reveal" id="hero">
+        <p class="hero-eyebrow">بكل الحب والامتنان</p>
+        <h1 class="hero-names">
+          <span id="groom-name">فارس</span>
+          <span class="amp">&amp;</span>
+          <span id="bride-name">إسراء</span>
+        </h1>
+        <p class="hero-invite-text" id="invitation-text">يسعدنا دعوتكم لحضور حفل زفافنا</p>
+
+        <div class="divider">
+          <span class="divider-line"></span>
+          <svg class="divider-heart" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21s-7.5-4.6-10-9.3C0.3 8.4 2 5 5.4 5c2 0 3.5 1.1 4.6 2.7C11.1 6.1 12.6 5 14.6 5 18 5 19.7 8.4 22 11.7 19.5 16.4 12 21 12 21z"/></svg>
+          <span class="divider-line"></span>
+        </div>
+
+        <div class="wedding-date">
+          <span class="wedding-date-num"><span id="date-day">23</span> / <span id="date-month">8</span></span>
+          <span class="wedding-date-day" id="date-weekday">يوم الأحد</span>
+        </div>
+      </section>
+
+      <!-- COUNTDOWN -->
+      <section class="section countdown-section reveal" id="countdown-section">
+        <h2 class="section-title">العد التنازلي لحفل الزفاف</h2>
+        <div class="section-title-divider" aria-hidden="true"></div>
+
+        <div class="countdown" id="countdown">
+          <div class="count-box">
+            <span class="count-number" id="count-days">00</span>
+            <span class="count-label">يوم</span>
+          </div>
+          <div class="count-box">
+            <span class="count-number" id="count-hours">00</span>
+            <span class="count-label">ساعة</span>
+          </div>
+          <div class="count-box">
+            <span class="count-number" id="count-minutes">00</span>
+            <span class="count-label">دقيقة</span>
+          </div>
+          <div class="count-box">
+            <span class="count-number" id="count-seconds">00</span>
+            <span class="count-label">ثانية</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROGRAM -->
+      <section class="section program-section reveal" id="program-section">
+        <h2 class="section-title">برنامج الحفل</h2>
+        <div class="section-title-divider section-title-divider--flower" aria-hidden="true">
+          <span class="flower-dot"></span>
+        </div>
+
+        <div class="events-list" id="events-list"></div>
+      </section>
+
+      <!-- LOCATION -->
+      <section class="section location-section reveal" id="location-section">
+        <h2 class="section-title">موقع الحفل</h2>
+        <div class="section-title-divider" aria-hidden="true"></div>
+
+        <svg class="location-pin" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="currentColor" d="M12 2C7.86 2 4.5 5.36 4.5 9.5c0 5.6 6.3 11.5 7 12.2.3.3.7.3 1 0 .7-.7 7-6.6 7-12.2C19.5 5.36 16.14 2 12 2zm0 10.3a2.8 2.8 0 1 1 0-5.6 2.8 2.8 0 0 1 0 5.6z"/>
+        </svg>
+
+        <p class="location-venue" id="location-venue">قاعة الأفراح</p>
+        <p class="location-city" id="location-city">عمّان، الأردن</p>
+
+        <a href="#" target="_blank" rel="noopener" class="map-button" id="map-button">
+          <span>عرض الموقع على الخريطة</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C7.86 2 4.5 5.36 4.5 9.5c0 5.6 6.3 11.5 7 12.2.3.3.7.3 1 0 .7-.7 7-6.6 7-12.2C19.5 5.36 16.14 2 12 2zm0 10.3a2.8 2.8 0 1 1 0-5.6 2.8 2.8 0 0 1 0 5.6z"/></svg>
+        </a>
+      </section>
+
+      <footer class="invitation-footer reveal">
+        <span class="footer-flower">✦</span>
+        <p>بكل الشوق ننتظر حضوركم</p>
+        <span class="footer-flower">✦</span>
+      </footer>
+
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

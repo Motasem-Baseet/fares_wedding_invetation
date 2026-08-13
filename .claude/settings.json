@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir -p /c/Temp/claude/c--Users-Saeed-Omar-Albasseit-Desktop-fares-wedding/235f3397-9b1e-49c8-881e-4937d15c48da/scratchpad/pw)",
+      "Bash(npm init *)",
+      "Bash(npm install *)",
+      "Bash(npx playwright *)"
+    ]
+  }
+}
