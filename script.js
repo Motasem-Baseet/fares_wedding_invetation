@@ -152,7 +152,6 @@ function startCountdown() {
 function initEnvelope() {
   const envelope = document.getElementById('envelope');
   const envelopeScreen = document.getElementById('envelope-screen');
-  const envelopeStage = document.querySelector('.envelope-stage');
   const invitation = document.getElementById('invitation');
 
   document.body.classList.add('no-scroll');
@@ -163,8 +162,14 @@ function initEnvelope() {
     if (opened) return;
     opened = true;
 
-    envelope.classList.add('opened');
-    envelopeStage.classList.add('hide-text');
+    // 1) wax seal press/recoil, 2) flap opens + card peeks + seal pops away,
+    // 3) whole envelope shrinks/fades, 4) landing page fades in.
+    envelope.classList.add('pressing');
+
+    setTimeout(() => {
+      envelope.classList.remove('pressing');
+      envelope.classList.add('opened');
+    }, 260);
 
     setTimeout(() => {
       envelopeScreen.classList.add('hidden');
@@ -176,11 +181,11 @@ function initEnvelope() {
       invitation.classList.add('show');
 
       revealHeroImmediately();
-    }, 1550);
+    }, 2020);
 
     setTimeout(() => {
       envelopeScreen.remove();
-    }, 2500);
+    }, 3000);
   }
 
   envelope.addEventListener('click', openEnvelope);

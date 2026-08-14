@@ -18,31 +18,44 @@
     <div class="corner-flower corner-flower--bl" aria-hidden="true"></div>
     <div class="corner-flower corner-flower--br" aria-hidden="true"></div>
 
-    <div class="envelope-stage">
-      <p class="envelope-invite-text">
-        You are specially invited<br>to our wedding
-      </p>
+    <button type="button" id="envelope" class="envelope" aria-label="اضغط لفتح الدعوة">
 
-      <button type="button" id="envelope" class="envelope" aria-label="اضغط لفتح الدعوة">
-        <span class="envelope-back"></span>
-        <span class="envelope-body">
-          <span class="envelope-flap"></span>
-          <span class="envelope-pocket"></span>
-          <span class="wax-seal">
-            <svg viewBox="0 0 60 60" class="wax-seal-icon" aria-hidden="true">
-              <path d="M30 10 C 33 18, 27 22, 30 30 C 33 38, 24 42, 27 50" stroke="#f3d9c9" stroke-width="2" fill="none" stroke-linecap="round"/>
-              <circle cx="30" cy="10" r="2.4" fill="#f3d9c9"/>
-              <circle cx="27" cy="50" r="2.4" fill="#f3d9c9"/>
-            </svg>
-          </span>
+      <span class="envelope-pocket">
+        <span class="pocket-card" aria-hidden="true"></span>
+      </span>
+
+      <span class="envelope-flap">
+        <span class="flap-ornament" aria-hidden="true">
+          <svg viewBox="0 0 160 22"><path d="M4 11c26-9 46-9 72 0" stroke="currentColor" stroke-width="1" fill="none"/><path d="M156 11c-26-9-46-9-72 0" stroke="currentColor" stroke-width="1" fill="none"/><circle cx="80" cy="11" r="2.4" fill="currentColor"/></svg>
         </span>
-      </button>
 
-      <p class="envelope-click-text">
-        <span class="chevron">⌄</span>
-        Click to open
-      </p>
-    </div>
+        <p class="envelope-invite-text">You are specially invited<br>to our wedding</p>
+
+        <span class="flap-ornament flap-ornament--heart" aria-hidden="true">
+          <svg viewBox="0 0 160 22"><path d="M4 11c26 9 46 9 66 0" stroke="currentColor" stroke-width="1" fill="none"/><path d="M156 11c-26 9-46 9-66 0" stroke="currentColor" stroke-width="1" fill="none"/><path d="M80 6c2.4 0 4.2 1.9 4.2 4.1 0 3-4.2 6.4-4.2 6.4s-4.2-3.4-4.2-6.4C75.8 7.9 77.6 6 80 6z" fill="currentColor"/></svg>
+        </span>
+      </span>
+
+      <span class="wax-seal">
+        <span class="wax-seal-rim" aria-hidden="true"></span>
+        <svg class="wax-seal-emblem" viewBox="0 0 64 64" aria-hidden="true">
+          <g transform="translate(32,30)">
+            <path d="M0,-12 C4,-8 4,-2 0,0 C-4,-2 -4,-8 0,-12 Z" fill="currentColor" transform="rotate(0)"/>
+            <path d="M0,-12 C4,-8 4,-2 0,0 C-4,-2 -4,-8 0,-12 Z" fill="currentColor" transform="rotate(72)"/>
+            <path d="M0,-12 C4,-8 4,-2 0,0 C-4,-2 -4,-8 0,-12 Z" fill="currentColor" transform="rotate(144)"/>
+            <path d="M0,-12 C4,-8 4,-2 0,0 C-4,-2 -4,-8 0,-12 Z" fill="currentColor" transform="rotate(216)"/>
+            <path d="M0,-12 C4,-8 4,-2 0,0 C-4,-2 -4,-8 0,-12 Z" fill="currentColor" transform="rotate(288)"/>
+            <circle r="2.6" fill="currentColor"/>
+          </g>
+          <path d="M12 46c8-4 32-4 40 0" stroke="currentColor" stroke-width="1" fill="none" opacity="0.8"/>
+        </svg>
+      </span>
+
+      <span class="envelope-click-text">
+        <svg class="click-heart" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21s-7.5-4.6-10-9.3C0.3 8.4 2 5 5.4 5c2 0 3.5 1.1 4.6 2.7C11.1 6.1 12.6 5 14.6 5 18 5 19.7 8.4 22 11.7 19.5 16.4 12 21 12 21z"/></svg>
+        <span>Click to open</span>
+      </span>
+    </button>
   </section>
 
   <!-- ================= MAIN INVITATION ================= -->

@@ -91,141 +91,93 @@ a {
 
 .corner-flower {
   position: absolute;
-  width: 140px;
-  height: 140px;
-  background-image: url('assets/flowers/floral-corner.svg');
+  width: min(58vw, 240px);
+  height: min(58vw, 240px);
+  background-image: url('assets/flowers/floral-frame.svg');
   background-repeat: no-repeat;
   background-size: contain;
   opacity: 0;
+  z-index: 1;
   animation: flowerFadeIn 1.4s ease forwards;
 }
 
 .corner-flower--tl {
-  top: -10px;
-  left: -10px;
+  top: -6px;
+  left: -6px;
   animation-delay: 0.2s;
 }
 
 .corner-flower--tr {
-  top: -10px;
-  right: -10px;
+  top: -6px;
+  right: -6px;
   transform: scaleX(-1);
   animation-delay: 0.35s;
 }
 
 .corner-flower--bl {
-  bottom: -10px;
-  left: -10px;
+  bottom: -6px;
+  left: -6px;
   transform: scaleY(-1);
   animation-delay: 0.5s;
 }
 
 .corner-flower--br {
-  bottom: -10px;
-  right: -10px;
+  bottom: -6px;
+  right: -6px;
   transform: scale(-1, -1);
   animation-delay: 0.65s;
 }
 
 @keyframes flowerFadeIn {
   from { opacity: 0; }
-  to { opacity: 0.9; }
+  to { opacity: 0.95; }
 }
 
-.envelope-stage {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 22px;
-  padding: 24px;
-  z-index: 2;
-  perspective: 1400px;
-}
+/* ---------- Envelope object (fills the viewport) ---------- */
 
-.envelope-invite-text {
-  font-family: var(--font-english);
-  font-style: italic;
-  font-size: 1.15rem;
-  letter-spacing: 0.03em;
-  text-align: center;
-  color: var(--burgundy-soft);
-  line-height: 1.5;
-  opacity: 0;
-  animation: fadeSlideDown 1s ease 0.4s forwards;
-}
-
-.envelope-click-text {
-  font-family: var(--font-english);
-  font-style: italic;
-  font-size: 1rem;
-  letter-spacing: 0.05em;
-  color: var(--rose-dark);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-  opacity: 0;
-  animation: fadeSlideUp 1s ease 0.8s forwards;
-}
-
-.chevron {
-  font-size: 1.3rem;
-  animation: bounceChevron 2s ease-in-out infinite;
-}
-
-@keyframes bounceChevron {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(6px); }
-}
-
-@keyframes fadeSlideDown {
-  from { opacity: 0; transform: translateY(-14px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes fadeSlideUp {
-  from { opacity: 0; transform: translateY(14px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-/* Envelope object */
 .envelope {
   position: relative;
-  width: min(78vw, 300px);
-  height: min(58vw, 220px);
+  z-index: 2;
+  width: 94vw;
+  height: 92dvh;
+  max-width: 460px;
   opacity: 0;
-  animation: envelopeIntro 1s ease 0.15s forwards;
+  border-radius: 10px;
+  overflow: visible;
+  perspective: 1600px;
   transform-style: preserve-3d;
+  animation: envelopeIntro 1.1s ease 0.15s forwards;
 }
 
 @keyframes envelopeIntro {
-  from { opacity: 0; transform: translateY(16px) scale(0.96); }
+  from { opacity: 0; transform: translateY(14px) scale(0.97); }
   to { opacity: 1; transform: translateY(0) scale(1); }
-}
-
-.envelope-back {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(155deg, #f3e7db 0%, #ecd9c9 100%);
-  border-radius: 6px;
-  box-shadow: var(--shadow-soft);
-}
-
-.envelope-body {
-  position: absolute;
-  inset: 0;
-  border-radius: 6px;
-  overflow: visible;
 }
 
 .envelope-pocket {
   position: absolute;
   inset: 0;
-  background: linear-gradient(160deg, #fbf4ec 0%, #f2e3d5 100%);
-  border-radius: 6px;
-  clip-path: polygon(0 100%, 0 22%, 50% 55%, 100% 22%, 100% 100%);
-  box-shadow: inset 0 0 30px rgba(150, 100, 80, 0.08);
+  background:
+    radial-gradient(circle at 30% 15%, rgba(255, 255, 255, 0.5), transparent 45%),
+    linear-gradient(165deg, #fdf6ee 0%, #f6e8da 55%, #f0ddc9 100%);
+  border-radius: 10px;
+  box-shadow: var(--shadow-deep), inset 0 0 60px rgba(150, 100, 80, 0.06);
+  overflow: hidden;
+}
+
+.pocket-card {
+  position: absolute;
+  left: 50%;
+  top: 37%;
+  width: 54%;
+  height: 15%;
+  background: linear-gradient(160deg, #fffaf5, #f6e9df);
+  border-top: 2px solid var(--rose);
+  border-radius: 3px;
+  box-shadow: 0 10px 24px rgba(124, 51, 65, 0.2);
+  transform: translate(-50%, 30%);
+  opacity: 0;
+  z-index: 2;
 }
 
 .envelope-flap {
@@ -233,55 +185,146 @@ a {
   top: 0;
   left: 0;
   width: 100%;
-  height: 60%;
-  background: linear-gradient(160deg, #f7ecdf 0%, #eeddcb 100%);
-  clip-path: polygon(0 0, 100% 0, 50% 88%);
-  border-radius: 6px 6px 0 0;
+  height: 39%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  padding-top: clamp(20px, 6dvh, 44px);
+  background: linear-gradient(160deg, #faf1e6 0%, #f0ddc9 100%);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  border-radius: 10px 10px 0 0;
   transform-origin: top center;
   transform: rotateX(0deg);
-  transition: transform 1.1s cubic-bezier(0.6, 0.05, 0.3, 1);
-  box-shadow: 0 2px 10px rgba(150, 100, 80, 0.12);
+  transition: transform 1.05s cubic-bezier(0.6, 0.05, 0.3, 1);
+  box-shadow: 0 2px 14px rgba(150, 100, 80, 0.12);
   z-index: 3;
+  backface-visibility: hidden;
+}
+
+.flap-ornament {
+  width: min(46vw, 170px);
+  color: var(--rose-dark);
+  opacity: 0.85;
+}
+
+.flap-ornament--heart {
+  color: var(--burgundy-soft);
+}
+
+.envelope-invite-text {
+  font-family: var(--font-english);
+  font-style: italic;
+  font-size: clamp(1.05rem, 4.6vw, 1.4rem);
+  letter-spacing: 0.03em;
+  text-align: center;
+  color: var(--burgundy-soft);
+  line-height: 1.5;
 }
 
 .wax-seal {
   position: absolute;
-  top: 46%;
+  top: 39%;
   left: 50%;
-  width: 62px;
-  height: 62px;
+  width: clamp(84px, 24vw, 140px);
+  height: clamp(84px, 24vw, 140px);
   transform: translate(-50%, -50%);
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #c9707a 0%, #a4495a 55%, #7c3341 100%);
-  box-shadow: 0 6px 14px rgba(124, 51, 65, 0.45), inset 0 -3px 6px rgba(0, 0, 0, 0.25), inset 0 3px 5px rgba(255, 255, 255, 0.25);
+  border-radius: 48% 52% 50% 50% / 52% 48% 52% 48%;
+  background: radial-gradient(circle at 32% 26%, #d3838d 0%, #ad5262 45%, #7c3341 80%, #6c2a37 100%);
+  box-shadow:
+    0 10px 22px rgba(124, 51, 65, 0.4),
+    0 2px 5px rgba(124, 51, 65, 0.3),
+    inset 0 -6px 10px rgba(0, 0, 0, 0.28),
+    inset 0 5px 8px rgba(255, 255, 255, 0.3),
+    inset 0 0 0 3px rgba(255, 255, 255, 0.06);
   display: flex;
   align-items: center;
   justify-content: center;
   z-index: 5;
-  transition: transform 0.6s ease;
+  transition: transform 0.5s ease;
 }
 
-.wax-seal-icon {
-  width: 30px;
-  height: 30px;
+.wax-seal-rim {
+  position: absolute;
+  inset: 8%;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1.5px rgba(255, 235, 225, 0.25);
+  pointer-events: none;
+}
+
+.wax-seal-emblem {
+  width: 58%;
+  height: 58%;
+  color: rgba(253, 235, 220, 0.8);
+  filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.25)) drop-shadow(0 -1px 0 rgba(255, 255, 255, 0.15));
+}
+
+.envelope-click-text {
+  position: absolute;
+  top: 58%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-english);
+  font-style: italic;
+  font-size: clamp(0.95rem, 3.6vw, 1.1rem);
+  letter-spacing: 0.05em;
+  color: var(--rose-dark);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  z-index: 4;
+  animation: clickPulse 2.4s ease-in-out infinite;
+}
+
+.click-heart {
+  width: 18px;
+  height: 18px;
+  animation: heartFloat 2.4s ease-in-out infinite;
+}
+
+@keyframes heartFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes clickPulse {
+  0%, 100% { opacity: 0.75; }
+  50% { opacity: 1; }
 }
 
 .envelope:hover .wax-seal {
-  transform: translate(-50%, -50%) scale(1.06);
+  transform: translate(-50%, -50%) scale(1.05);
 }
 
-.envelope:active .wax-seal {
-  transform: translate(-50%, -50%) scale(0.94);
+/* ---------- Opened state ---------- */
+
+.envelope.pressing .wax-seal {
+  animation: sealPress 0.26s ease;
 }
 
-/* Opened state */
+@keyframes sealPress {
+  0% { transform: translate(-50%, -50%) scale(1); }
+  45% { transform: translate(-50%, -50%) scale(0.86); }
+  100% { transform: translate(-50%, -50%) scale(1); }
+}
+
 .envelope.opened .envelope-flap {
   transform: rotateX(178deg);
-  transition: transform 0.9s cubic-bezier(0.6, 0.05, 0.3, 1);
+}
+
+.envelope.opened .pocket-card {
+  animation: cardPeek 0.8s ease 0.35s forwards;
+}
+
+@keyframes cardPeek {
+  0% { opacity: 0; transform: translate(-50%, 30%); }
+  100% { opacity: 1; transform: translate(-50%, -35%); }
 }
 
 .envelope.opened .wax-seal {
-  animation: sealPop 0.5s ease forwards;
+  animation: sealPop 0.5s ease 0.05s forwards;
 }
 
 @keyframes sealPop {
@@ -290,20 +333,19 @@ a {
   100% { opacity: 0; transform: translate(-50%, -50%) scale(0.2) rotate(30deg); }
 }
 
+.envelope.opened .envelope-click-text {
+  animation: none;
+  transition: opacity 0.35s ease;
+  opacity: 0;
+}
+
 .envelope.opened {
-  animation: envelopeShrink 0.9s ease 0.65s forwards;
+  animation: envelopeShrink 0.75s ease 1s both;
 }
 
 @keyframes envelopeShrink {
   0% { transform: translateY(0) scale(1); opacity: 1; }
-  100% { transform: translateY(-30px) scale(0.9); opacity: 0; }
-}
-
-.envelope-stage.hide-text .envelope-invite-text,
-.envelope-stage.hide-text .envelope-click-text {
-  animation: none;
-  opacity: 0;
-  transition: opacity 0.4s ease;
+  100% { transform: translateY(-24px) scale(0.94); opacity: 0; }
 }
 
 /* ============================================================
@@ -717,8 +759,13 @@ a {
   }
 
   .corner-flower {
-    width: 190px;
-    height: 190px;
+    width: min(42vw, 260px);
+    height: min(42vw, 260px);
+  }
+
+  .envelope {
+    max-width: 500px;
+    height: 88dvh;
   }
 }
 
@@ -737,23 +784,49 @@ a {
     padding: 60px 40px 50px;
   }
 
+  #envelope-screen {
+    background: radial-gradient(circle at 50% 40%, #fdf3ee 0%, #f6e0dd 55%, #eecfd0 100%);
+  }
+
   .envelope {
-    width: 340px;
-    height: 250px;
+    width: min(56vw, 620px);
+    max-width: 620px;
+    height: min(84dvh, 780px);
+    border-radius: 16px;
+  }
+
+  .envelope-pocket {
+    border-radius: 16px;
+  }
+
+  .envelope-flap {
+    border-radius: 16px 16px 0 0;
   }
 
   .corner-flower {
-    width: 230px;
-    height: 230px;
+    width: 300px;
+    height: 300px;
   }
 }
 
-@media (max-height: 560px) {
-  .envelope-stage {
-    gap: 14px;
-  }
+@media (max-height: 620px) {
   .envelope {
-    height: min(50vh, 190px);
+    height: 94dvh;
+  }
+  .envelope-flap {
+    padding-top: 14px;
+    gap: 6px;
+  }
+  .flap-ornament {
+    width: min(38vw, 140px);
+  }
+  .envelope-invite-text {
+    font-size: clamp(0.9rem, 4vw, 1.1rem);
+    line-height: 1.35;
+  }
+  .wax-seal {
+    width: clamp(64px, 18vw, 110px);
+    height: clamp(64px, 18vw, 110px);
   }
 }
 
