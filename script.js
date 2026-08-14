@@ -47,7 +47,7 @@ function renderInvitation() {
   document.getElementById('groom-name').textContent = weddingData.groom;
   document.getElementById('bride-name').textContent = weddingData.bride;
   document.getElementById('invitation-text').textContent = weddingData.invitationText;
-  document.getElementById('wax-seal-initials').textContent = weddingData.initials;
+  document.getElementById('opening-seal-initials').textContent = weddingData.initials;
 
   // Read the calendar date directly from weddingData.date (not the timezone-shifted
   // Date object) so the displayed day/month/year can't drift for visitors in other timezones.
@@ -119,33 +119,50 @@ function startCountdown() {
 }
 
 /* ============================================================
-   ENVELOPE OPEN INTERACTION
+   OPENING SOUND
+   Plays zfah.mp4 (project root) on open. Triggered from a real
+   click/keypress, so it isn't blocked by autoplay restrictions.
    ============================================================ */
 
-function initEnvelope() {
-  const envelope = document.getElementById('envelope');
-  const envelopeScreen = document.getElementById('envelope-screen');
+function playOpeningSound() {
+  const audio = document.getElementById('opening-sound');
+  if (!audio) return;
+  audio.currentTime = 0;
+  audio.play().catch(() => {
+    // Playback blocked/unavailable — opening still works without sound.
+  });
+}
+
+/* ============================================================
+   OPENING SCREEN INTERACTION
+   ============================================================ */
+
+function initOpeningScreen() {
+  const trigger = document.getElementById('opening-trigger');
+  const openingScreen = document.getElementById('opening-screen');
   const invitation = document.getElementById('invitation');
 
   document.body.classList.add('no-scroll');
 
   let opened = false;
 
-  function openEnvelope() {
+  function openInvitation() {
     if (opened) return;
     opened = true;
 
+    playOpeningSound();
+
     // 1) wax seal press/recoil, 2) flap opens + card peeks + seal pops away,
     // 3) whole envelope shrinks/fades, 4) landing page fades in.
-    envelope.classList.add('pressing');
+    trigger.classList.add('pressing');
 
     setTimeout(() => {
-      envelope.classList.remove('pressing');
-      envelope.classList.add('opened');
+      trigger.classList.remove('pressing');
+      trigger.classList.add('opened');
     }, 260);
 
     setTimeout(() => {
-      envelopeScreen.classList.add('hidden');
+      openingScreen.classList.add('hidden');
       document.body.classList.remove('no-scroll');
 
       invitation.hidden = false;
@@ -157,15 +174,15 @@ function initEnvelope() {
     }, 2020);
 
     setTimeout(() => {
-      envelopeScreen.remove();
+      openingScreen.remove();
     }, 3000);
   }
 
-  envelope.addEventListener('click', openEnvelope);
-  envelope.addEventListener('keydown', (e) => {
+  trigger.addEventListener('click', openInvitation);
+  trigger.addEventListener('keydown', (e) => {
     if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
-      openEnvelope();
+      openInvitation();
     }
   });
 }
@@ -206,6 +223,6 @@ function initScrollReveal() {
 document.addEventListener('DOMContentLoaded', () => {
   renderInvitation();
   startCountdown();
-  initEnvelope();
+  initOpeningScreen();
   initScrollReveal();
 });

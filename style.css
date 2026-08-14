@@ -69,90 +69,70 @@ a {
 }
 
 /* ============================================================
-   ENVELOPE SCREEN
+   OPENING SCREEN
    ============================================================ */
 
-#envelope-screen {
+.opening-screen {
   position: fixed;
   inset: 0;
   z-index: 200;
+  width: 100vw;
+  height: 100dvh;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: radial-gradient(circle at 50% 30%, #fdf3ee 0%, #f6e0dd 55%, #f1d5d6 100%);
   overflow: hidden;
-  transition: opacity 0.9s ease, visibility 0.9s ease;
+  background: radial-gradient(circle at 50% 30%, #fdf3ee 0%, #f6e0dd 55%, #f1d5d6 100%);
+  transition: opacity 0.8s ease, visibility 0.8s ease;
 }
 
-#envelope-screen.hidden {
+.opening-screen.hidden {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
 }
 
-.corner-flower {
+.opening-flower {
   position: absolute;
-  width: min(46vw, 190px);
-  height: min(46vw, 190px);
+  width: min(48vw, 210px);
+  height: min(48vw, 210px);
   background-image: url('assets/flowers/floral-frame.svg');
   background-repeat: no-repeat;
   background-size: contain;
   opacity: 0;
-  z-index: 4;
+  z-index: 2;
   pointer-events: none;
   filter: drop-shadow(0 6px 10px rgba(90, 40, 50, 0.12));
-  animation: flowerFadeIn 1.4s ease forwards;
+  animation: openingFlowerIn 1.3s ease forwards;
 }
 
-.corner-flower--tl {
-  top: 4px;
-  left: 4px;
-  animation-delay: 0.2s;
-}
+.opening-flower--tl { top: 0; left: 0; animation-delay: 0.15s; }
+.opening-flower--tr { top: 0; right: 0; transform: scaleX(-1); animation-delay: 0.3s; }
+.opening-flower--bl { bottom: 0; left: 0; transform: scaleY(-1); animation-delay: 0.45s; }
+.opening-flower--br { bottom: 0; right: 0; transform: scale(-1, -1); animation-delay: 0.6s; }
 
-.corner-flower--tr {
-  top: 4px;
-  right: 4px;
-  transform: scaleX(-1);
-  animation-delay: 0.35s;
-}
-
-.corner-flower--bl {
-  bottom: 4px;
-  left: 4px;
-  transform: scaleY(-1);
-  animation-delay: 0.5s;
-}
-
-.corner-flower--br {
-  bottom: 4px;
-  right: 4px;
-  transform: scale(-1, -1);
-  animation-delay: 0.65s;
-}
-
-@keyframes flowerFadeIn {
+@keyframes openingFlowerIn {
   from { opacity: 0; }
   to { opacity: 0.95; }
 }
 
-/* ---------- Envelope object (fills the viewport) ---------- */
+/* ---------- Envelope (large, occupies most of the viewport) ---------- */
 
 .envelope {
   position: relative;
-  z-index: 2;
-  width: 94vw;
-  height: 92dvh;
-  max-width: 460px;
+  z-index: 1;
+  width: min(97vw, 560px);
+  height: 88dvh;
+  max-height: 860px;
   opacity: 0;
-  border-radius: 10px;
+  border-radius: 8px;
   overflow: visible;
-  perspective: 1600px;
+  perspective: 1800px;
   transform-style: preserve-3d;
-  animation: envelopeIntro 1.1s ease 0.15s forwards;
+  animation: envelopeIn 1s ease 0.1s forwards;
 }
 
-@keyframes envelopeIntro {
+@keyframes envelopeIn {
   from { opacity: 0; transform: translateY(14px) scale(0.97); }
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
@@ -160,12 +140,23 @@ a {
 .envelope-pocket {
   position: absolute;
   inset: 0;
+  border-radius: 8px;
   background:
+    repeating-linear-gradient(115deg, rgba(120, 80, 60, 0.03) 0px, rgba(120, 80, 60, 0.03) 1px, transparent 1px, transparent 3px),
     radial-gradient(circle at 30% 15%, rgba(255, 255, 255, 0.5), transparent 45%),
     linear-gradient(165deg, #fdf6ee 0%, #f6e8da 55%, #f0ddc9 100%);
-  border-radius: 10px;
   box-shadow: var(--shadow-deep), inset 0 0 60px rgba(150, 100, 80, 0.06);
   overflow: hidden;
+}
+
+.envelope-fold-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  stroke: rgba(150, 100, 80, 0.22);
+  stroke-width: 1;
+  fill: none;
 }
 
 .pocket-card {
@@ -188,16 +179,18 @@ a {
   top: 0;
   left: 0;
   width: 100%;
-  height: 39%;
+  height: 40%;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
-  gap: 10px;
-  padding-top: clamp(20px, 6dvh, 44px);
-  background: linear-gradient(160deg, #faf1e6 0%, #f0ddc9 100%);
+  gap: 12px;
+  padding-top: clamp(24px, 7dvh, 56px);
+  background:
+    repeating-linear-gradient(115deg, rgba(120, 80, 60, 0.03) 0px, rgba(120, 80, 60, 0.03) 1px, transparent 1px, transparent 3px),
+    linear-gradient(160deg, #faf1e6 0%, #f0ddc9 100%);
   clip-path: polygon(0 0, 100% 0, 50% 100%);
-  border-radius: 10px 10px 0 0;
+  border-radius: 8px 8px 0 0;
   transform-origin: top center;
   transform: rotateX(0deg);
   transition: transform 1.05s cubic-bezier(0.6, 0.05, 0.3, 1);
@@ -206,39 +199,36 @@ a {
   backface-visibility: hidden;
 }
 
-.flap-ornament {
-  width: min(46vw, 170px);
-  color: var(--rose-dark);
-  opacity: 0.85;
-}
-
-.flap-ornament--heart {
+.opening-ornament {
+  width: min(60vw, 260px);
   color: var(--burgundy-soft);
+  opacity: 0.9;
+  margin-bottom: 14px;
 }
 
-.envelope-invite-text {
+.opening-invite-text {
   font-family: var(--font-english);
   font-style: italic;
   font-size: clamp(1.05rem, 4.6vw, 1.4rem);
-  letter-spacing: 0.03em;
+  letter-spacing: 0.02em;
   text-align: center;
   color: var(--burgundy-soft);
   line-height: 1.5;
 }
 
-.wax-seal {
+.opening-seal {
   position: absolute;
-  top: 39%;
+  top: 40%;
   left: 50%;
-  width: clamp(84px, 24vw, 140px);
-  height: clamp(84px, 24vw, 140px);
+  width: clamp(84px, 22vw, 140px);
+  height: clamp(84px, 22vw, 140px);
   transform: translate(-50%, -50%);
   border-radius: 48% 52% 50% 50% / 52% 48% 52% 48%;
   background:
     repeating-conic-gradient(from 0deg, rgba(0, 0, 0, 0.05) 0deg 2deg, transparent 2deg 8deg),
     radial-gradient(circle at 32% 26%, #d3838d 0%, #ad5262 45%, #7c3341 80%, #6c2a37 100%);
   box-shadow:
-    0 10px 22px rgba(124, 51, 65, 0.4),
+    0 10px 24px rgba(124, 51, 65, 0.4),
     0 2px 5px rgba(124, 51, 65, 0.3),
     inset 0 -6px 10px rgba(0, 0, 0, 0.28),
     inset 0 5px 8px rgba(255, 255, 255, 0.3),
@@ -246,11 +236,11 @@ a {
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 5;
+  z-index: 3;
   transition: transform 0.5s ease;
 }
 
-.wax-seal-rim {
+.opening-seal-rim {
   position: absolute;
   inset: 8%;
   border-radius: inherit;
@@ -258,39 +248,43 @@ a {
   pointer-events: none;
 }
 
-.wax-seal-emblem {
-  width: 58%;
-  height: 58%;
+.opening-seal-emblem {
+  width: 68%;
+  height: 68%;
   color: rgba(253, 235, 220, 0.82);
   filter: drop-shadow(0 1.4px 0 rgba(0, 0, 0, 0.3)) drop-shadow(0 -1px 0 rgba(255, 255, 255, 0.18));
 }
 
-.wax-seal-initials {
+.opening-seal-initials {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 25px;
+  font-size: 22px;
   fill: currentColor;
 }
 
-.envelope-click-text {
+.envelope:hover .opening-seal {
+  transform: translate(-50%, -50%) scale(1.05);
+}
+
+.opening-click {
   position: absolute;
-  top: 58%;
+  top: 68%;
   left: 50%;
   transform: translateX(-50%);
   font-family: var(--font-english);
   font-style: italic;
-  font-size: clamp(0.95rem, 3.6vw, 1.1rem);
+  font-size: clamp(1rem, 3.8vw, 1.15rem);
   letter-spacing: 0.05em;
   color: var(--rose-dark);
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 8px;
-  z-index: 4;
-  animation: clickPulse 2.4s ease-in-out infinite;
+  z-index: 3;
+  animation: openingClickPulse 2.4s ease-in-out infinite;
 }
 
-.envelope-click-text::before {
+.opening-click::before {
   content: '';
   position: absolute;
   top: -14px;
@@ -303,33 +297,29 @@ a {
   z-index: -1;
 }
 
-.click-heart {
+.opening-click-heart {
   width: 18px;
   height: 18px;
-  animation: heartFloat 2.4s ease-in-out infinite;
+  animation: openingHeartFloat 2.4s ease-in-out infinite;
 }
 
-@keyframes heartFloat {
+@keyframes openingHeartFloat {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-5px); }
 }
 
-@keyframes clickPulse {
+@keyframes openingClickPulse {
   0%, 100% { opacity: 0.75; }
   50% { opacity: 1; }
 }
 
-.envelope:hover .wax-seal {
-  transform: translate(-50%, -50%) scale(1.05);
+/* ---------- Opening interaction ---------- */
+
+.envelope.pressing .opening-seal {
+  animation: openingSealPress 0.26s ease;
 }
 
-/* ---------- Opened state ---------- */
-
-.envelope.pressing .wax-seal {
-  animation: sealPress 0.26s ease;
-}
-
-@keyframes sealPress {
+@keyframes openingSealPress {
   0% { transform: translate(-50%, -50%) scale(1); }
   45% { transform: translate(-50%, -50%) scale(0.86); }
   100% { transform: translate(-50%, -50%) scale(1); }
@@ -348,7 +338,7 @@ a {
   100% { opacity: 1; transform: translate(-50%, -35%); }
 }
 
-.envelope.opened .wax-seal {
+.envelope.opened .opening-seal {
   animation: sealPop 0.5s ease 0.05s forwards;
 }
 
@@ -358,17 +348,17 @@ a {
   100% { opacity: 0; transform: translate(-50%, -50%) scale(0.2) rotate(30deg); }
 }
 
-.envelope.opened .envelope-click-text {
+.envelope.opened .opening-click {
   animation: none;
   transition: opacity 0.35s ease;
   opacity: 0;
 }
 
 .envelope.opened {
-  animation: envelopeShrink 0.75s ease 1s both;
+  animation: envelopeOut 0.75s ease 1s both;
 }
 
-@keyframes envelopeShrink {
+@keyframes envelopeOut {
   0% { transform: translateY(0) scale(1); opacity: 1; }
   100% { transform: translateY(-24px) scale(0.94); opacity: 0; }
 }
@@ -764,13 +754,13 @@ a {
     padding: 54px 34px 44px;
   }
 
-  .corner-flower {
-    width: min(30vw, 200px);
-    height: min(30vw, 200px);
+  .opening-flower {
+    width: min(34vw, 240px);
+    height: min(34vw, 240px);
   }
 
   .envelope {
-    max-width: 500px;
+    width: min(80vw, 600px);
     height: 88dvh;
   }
 }
@@ -790,14 +780,14 @@ a {
     padding: 60px 40px 50px;
   }
 
-  #envelope-screen {
-    background: radial-gradient(circle at 50% 40%, #fdf3ee 0%, #f6e0dd 55%, #eecfd0 100%);
+  .opening-flower {
+    width: min(20vw, 280px);
+    height: min(20vw, 280px);
   }
 
   .envelope {
-    width: min(56vw, 620px);
-    max-width: 620px;
-    height: min(84dvh, 780px);
+    width: min(46vw, 640px);
+    height: min(86dvh, 820px);
     border-radius: 16px;
   }
 
@@ -808,29 +798,22 @@ a {
   .envelope-flap {
     border-radius: 16px 16px 0 0;
   }
-
-  .corner-flower {
-    width: 230px;
-    height: 230px;
-  }
 }
 
 @media (max-height: 620px) {
-  .envelope {
-    height: 94dvh;
-  }
   .envelope-flap {
     padding-top: 14px;
     gap: 6px;
   }
-  .flap-ornament {
-    width: min(38vw, 140px);
+  .opening-ornament {
+    width: min(60vw, 220px);
+    margin-bottom: 8px;
   }
-  .envelope-invite-text {
+  .opening-invite-text {
     font-size: clamp(0.9rem, 4vw, 1.1rem);
     line-height: 1.35;
   }
-  .wax-seal {
+  .opening-seal {
     width: clamp(64px, 18vw, 110px);
     height: clamp(64px, 18vw, 110px);
   }
