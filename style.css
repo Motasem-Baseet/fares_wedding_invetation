@@ -33,6 +33,7 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: hidden;
 }
 
 body {
@@ -91,39 +92,41 @@ a {
 
 .corner-flower {
   position: absolute;
-  width: min(58vw, 240px);
-  height: min(58vw, 240px);
+  width: min(46vw, 190px);
+  height: min(46vw, 190px);
   background-image: url('assets/flowers/floral-frame.svg');
   background-repeat: no-repeat;
   background-size: contain;
   opacity: 0;
-  z-index: 1;
+  z-index: 4;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 10px rgba(90, 40, 50, 0.12));
   animation: flowerFadeIn 1.4s ease forwards;
 }
 
 .corner-flower--tl {
-  top: -6px;
-  left: -6px;
+  top: 4px;
+  left: 4px;
   animation-delay: 0.2s;
 }
 
 .corner-flower--tr {
-  top: -6px;
-  right: -6px;
+  top: 4px;
+  right: 4px;
   transform: scaleX(-1);
   animation-delay: 0.35s;
 }
 
 .corner-flower--bl {
-  bottom: -6px;
-  left: -6px;
+  bottom: 4px;
+  left: 4px;
   transform: scaleY(-1);
   animation-delay: 0.5s;
 }
 
 .corner-flower--br {
-  bottom: -6px;
-  right: -6px;
+  bottom: 4px;
+  right: 4px;
   transform: scale(-1, -1);
   animation-delay: 0.65s;
 }
@@ -231,7 +234,9 @@ a {
   height: clamp(84px, 24vw, 140px);
   transform: translate(-50%, -50%);
   border-radius: 48% 52% 50% 50% / 52% 48% 52% 48%;
-  background: radial-gradient(circle at 32% 26%, #d3838d 0%, #ad5262 45%, #7c3341 80%, #6c2a37 100%);
+  background:
+    repeating-conic-gradient(from 0deg, rgba(0, 0, 0, 0.05) 0deg 2deg, transparent 2deg 8deg),
+    radial-gradient(circle at 32% 26%, #d3838d 0%, #ad5262 45%, #7c3341 80%, #6c2a37 100%);
   box-shadow:
     0 10px 22px rgba(124, 51, 65, 0.4),
     0 2px 5px rgba(124, 51, 65, 0.3),
@@ -283,6 +288,19 @@ a {
   gap: 8px;
   z-index: 4;
   animation: clickPulse 2.4s ease-in-out infinite;
+}
+
+.envelope-click-text::before {
+  content: '';
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  width: 80px;
+  height: 80px;
+  transform: translateX(-50%);
+  background: radial-gradient(circle, rgba(230, 178, 150, 0.4), transparent 70%);
+  filter: blur(8px);
+  z-index: -1;
 }
 
 .click-heart {
@@ -462,7 +480,6 @@ a {
 
 .hero-names .amp {
   color: var(--gold);
-  font-family: var(--font-english);
   font-style: italic;
   padding: 0 8px;
   font-size: 0.75em;
@@ -499,32 +516,12 @@ a {
   flex-shrink: 0;
 }
 
-.wedding-date {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-}
-
-.wedding-date-num {
-  font-family: var(--font-display);
-  font-size: 2.1rem;
-  color: var(--burgundy-soft);
-  font-weight: 700;
-  letter-spacing: 0.02em;
-}
-
-.wedding-date-day {
-  font-family: var(--font-arabic);
-  font-size: 1rem;
-  color: var(--text-light);
-}
-
-.wedding-date-time {
-  font-family: var(--font-arabic);
-  font-size: 0.88rem;
-  color: var(--rose-dark);
-  letter-spacing: 0.01em;
+.divider-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #e2adb4, var(--rose-dark));
+  flex-shrink: 0;
 }
 
 /* ---------- SECTION TITLES ---------- */
@@ -543,36 +540,6 @@ a {
   margin: 0 auto 26px;
   background: linear-gradient(90deg, transparent, var(--rose) 50%, transparent);
   position: relative;
-}
-
-.section-title-divider--flower {
-  height: auto;
-  background: none;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 24px;
-}
-
-.section-title-divider--flower::before,
-.section-title-divider--flower::after {
-  content: '';
-  width: 34px;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--rose));
-}
-
-.section-title-divider--flower::after {
-  background: linear-gradient(90deg, var(--rose), transparent);
-}
-
-.flower-dot {
-  width: 9px;
-  height: 9px;
-  margin: 0 10px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #e2adb4, var(--rose-dark));
-  flex-shrink: 0;
 }
 
 /* ---------- COUNTDOWN ---------- */
@@ -620,69 +587,94 @@ a {
   color: var(--text-light);
 }
 
-/* ---------- PROGRAM ---------- */
+/* ---------- WEDDING DETAILS ---------- */
 
-.events-list {
+.details-row {
   display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.event-card {
-  display: flex;
-  align-items: center;
+  align-items: stretch;
   justify-content: space-between;
-  gap: 12px;
-  background: linear-gradient(150deg, var(--cream), var(--blush-soft));
-  border: 1px solid rgba(199, 154, 142, 0.3);
-  border-radius: 16px;
-  padding: 14px 18px;
-  text-align: right;
+  gap: 4px;
 }
 
-.event-time {
+.details-item {
+  flex: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
-  min-width: 58px;
+  gap: 6px;
+  min-width: 0;
+  padding: 0 4px;
 }
 
-.event-time-num {
-  font-family: var(--font-display);
-  font-size: 1.2rem;
-  font-weight: 700;
+.details-divider {
+  width: 1px;
+  align-self: stretch;
+  background: linear-gradient(180deg, transparent, var(--rose) 50%, transparent);
+  flex-shrink: 0;
+}
+
+.details-icon {
+  width: 26px;
+  height: 26px;
   color: var(--burgundy-soft);
+  margin-bottom: 2px;
 }
 
-.event-time-period {
+.details-label {
   font-family: var(--font-arabic);
-  font-size: 0.72rem;
+  font-size: 0.76rem;
+  color: var(--text-light);
+}
+
+.details-value {
+  font-family: var(--font-arabic);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--burgundy);
+  line-height: 1.4;
+}
+
+#details-date {
+  direction: ltr;
+}
+
+.details-sub {
+  font-family: var(--font-arabic);
+  font-size: 0.76rem;
   color: var(--text-faint);
 }
 
-.event-title {
-  flex: 1;
-  font-family: var(--font-arabic);
-  font-size: 1.05rem;
-  color: var(--text-main);
-  text-align: center;
+.details-phrase {
+  font-size: 0.86rem;
+  line-height: 1.5;
 }
 
-.event-icon {
-  width: 30px;
-  height: 30px;
-  flex-shrink: 0;
+.details-heart-divider {
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 50%;
-  background: rgba(124, 51, 65, 0.08);
-  color: var(--burgundy-soft);
+  gap: 12px;
+  margin: 26px auto 22px;
+  max-width: 220px;
 }
 
-.event-icon svg {
+.details-heart-divider svg {
   width: 16px;
   height: 16px;
+  color: var(--rose-dark);
+  flex-shrink: 0;
+}
+
+.details-location {
+  text-align: center;
+}
+
+.details-location-title {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  color: var(--burgundy);
+  font-weight: 700;
+  margin-bottom: 14px;
 }
 
 /* ---------- LOCATION ---------- */
@@ -773,8 +765,8 @@ a {
   }
 
   .corner-flower {
-    width: min(42vw, 260px);
-    height: min(42vw, 260px);
+    width: min(30vw, 200px);
+    height: min(30vw, 200px);
   }
 
   .envelope {
@@ -818,8 +810,8 @@ a {
   }
 
   .corner-flower {
-    width: 300px;
-    height: 300px;
+    width: 230px;
+    height: 230px;
   }
 }
 

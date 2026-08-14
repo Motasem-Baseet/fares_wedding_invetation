@@ -88,6 +88,25 @@
       <circle r="2.4" fill="#c9946f"/>
     </g>
 
+    <!-- cream rose accent -->
+    <g transform="translate(10,92)">
+      <circle r="15" fill="#fdf7f2"/>
+      <circle cx="-12" cy="-5" r="10" fill="#fffdfb"/>
+      <circle cx="12" cy="-5" r="10" fill="#fffdfb"/>
+      <circle cx="-8" cy="10" r="10" fill="#f6e9df"/>
+      <circle cx="8" cy="10" r="10" fill="#f6e9df"/>
+      <circle r="5.5" fill="#e2adb4"/>
+    </g>
+
+    <g transform="translate(58,8)" opacity="0.92">
+      <circle r="9" fill="#7c3341"/>
+      <circle cx="-7" cy="-3" r="6" fill="#a4495a"/>
+      <circle cx="7" cy="-3" r="6" fill="#a4495a"/>
+      <circle cx="-5" cy="6" r="6" fill="#8f3a4a"/>
+      <circle cx="5" cy="6" r="6" fill="#8f3a4a"/>
+      <circle r="3.2" fill="#e8c9a0"/>
+    </g>
+
     <!-- baby's breath clusters -->
     <g fill="#fdf7f2" opacity="0.95">
       <circle cx="46" cy="4" r="2.6"/>
