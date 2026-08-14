@@ -8,19 +8,21 @@
 const weddingData = {
   groom: 'فارس',
   bride: 'إسراء',
+  initials: 'ف & إ',
 
   date: '2026-08-23',
+  day: 'الأحد',
   time: '20:00',
+  timezoneOffset: '+03:00', // Jordan local time (UTC+3)
 
   eyebrowText: 'بكل الحب والامتنان',
   invitationText: 'يسعدنا دعوتكم لحضور حفل زفافنا',
-  weekday: 'يوم الأحد',
   closingText: 'بكل الشوق ننتظر حضوركم',
 
   events: [
     {
       title: 'استقبال الضيوف',
-      time: '10:30',
+      time: '8:00',
       period: 'مساءً',
       icon: 'heart'
     },
@@ -32,21 +34,30 @@ const weddingData = {
     },
     {
       title: 'الزفاف',
-      time: '8:30',
+      time: '8:00',
       period: 'مساءً',
       icon: 'rings'
     }
   ],
 
   location: {
-    venue: 'قاعة الأفراح',
+    venue: 'قاعات روز جولد',
     city: 'عمّان، الأردن',
-    mapUrl: 'https://maps.google.com/'
+    mapUrl: 'https://maps.app.goo.gl/MqDcECwjTogkKe5HA?g_st=ic'
   }
 };
 
-/* Full ISO datetime the countdown targets. Change weddingData.date / .time above. */
-const weddingDateTime = `${weddingData.date}T${weddingData.time}:00`;
+/* Full ISO datetime the countdown targets, anchored to Jordan time regardless
+   of the visitor's own timezone. Change weddingData.date / .time above. */
+const weddingDateTime = `${weddingData.date}T${weddingData.time}:00${weddingData.timezoneOffset}`;
+
+/* "20:00" -> "الساعة 8:00 مساءً" */
+function formatArabicTime(time24) {
+  const [hours, minutes] = time24.split(':').map(Number);
+  const period = hours >= 12 ? 'مساءً' : 'صباحاً';
+  const hour12 = hours % 12 === 0 ? 12 : hours % 12;
+  return `الساعة ${hour12}:${String(minutes).padStart(2, '0')} ${period}`;
+}
 
 /* ============================================================
    SMALL ICON LIBRARY (used inside program cards)
@@ -66,11 +77,15 @@ function renderInvitation() {
   document.getElementById('groom-name').textContent = weddingData.groom;
   document.getElementById('bride-name').textContent = weddingData.bride;
   document.getElementById('invitation-text').textContent = weddingData.invitationText;
-  document.getElementById('date-weekday').textContent = weddingData.weekday;
+  document.getElementById('date-weekday').textContent = `يوم ${weddingData.day}`;
+  document.getElementById('date-time').textContent = formatArabicTime(weddingData.time);
+  document.getElementById('wax-seal-initials').textContent = weddingData.initials;
 
-  const d = new Date(weddingDateTime);
-  document.getElementById('date-day').textContent = d.getDate();
-  document.getElementById('date-month').textContent = d.getMonth() + 1;
+  // Read the calendar date directly from weddingData.date (not the timezone-shifted
+  // Date object) so the displayed day/month can't drift for visitors in other timezones.
+  const [, month, day] = weddingData.date.split('-');
+  document.getElementById('date-day').textContent = Number(day);
+  document.getElementById('date-month').textContent = Number(month);
 
   const eventsList = document.getElementById('events-list');
   eventsList.innerHTML = weddingData.events.map((ev) => `

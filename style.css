@@ -256,8 +256,15 @@ a {
 .wax-seal-emblem {
   width: 58%;
   height: 58%;
-  color: rgba(253, 235, 220, 0.8);
-  filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.25)) drop-shadow(0 -1px 0 rgba(255, 255, 255, 0.15));
+  color: rgba(253, 235, 220, 0.82);
+  filter: drop-shadow(0 1.4px 0 rgba(0, 0, 0, 0.3)) drop-shadow(0 -1px 0 rgba(255, 255, 255, 0.18));
+}
+
+.wax-seal-initials {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 25px;
+  fill: currentColor;
 }
 
 .envelope-click-text {
@@ -511,6 +518,13 @@ a {
   font-family: var(--font-arabic);
   font-size: 1rem;
   color: var(--text-light);
+}
+
+.wedding-date-time {
+  font-family: var(--font-arabic);
+  font-size: 0.88rem;
+  color: var(--rose-dark);
+  letter-spacing: 0.01em;
 }
 
 /* ---------- SECTION TITLES ---------- */
