@@ -12,7 +12,7 @@ const weddingData = {
 
   date: '2026-08-23',
   day: 'الأحد',
-  time: '20:00',
+  time: '20:30',
   timezoneOffset: '+03:00', // Jordan local time (UTC+3) — keeps the countdown correct for guests in any timezone
 
   eyebrowText: 'بكل الحب والامتنان',
